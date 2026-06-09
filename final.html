@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Website</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.55);
+        }
+
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 80px;
+            color: white;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .navbar ul {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .navbar li {
+            cursor: pointer;
+        }
+
+        .navbar li:hover {
+            color: rgb(255, 0, 0);
+            /* border-bottom requires a size, style, and color to work properly */
+            border-bottom: 2px solid red; 
+        }
+
+        .navbar button {
+            cursor: pointer;
+            background-color: blue;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 7px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .navbar button:hover {
+            background-color: black;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .main {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 10;
+        }
+
+        .main h1 {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .main p {
+            font-size: 22px;
+            margin-bottom: 30px;
+        }
+
+        .main button {
+            cursor: pointer;
+            background-color: blue;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 7px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .main button:hover {
+            background-color: rgb(255, 255, 255);
+            color: rgb(0, 0, 0);
+            transform: translateY(-3px);
+        }
+
+        /* --- SERVICES SECTION --- */
+        .text {
+            padding-top: 50px;
+            text-align: center;
+            color: rgb(4, 78, 240);
+            font-weight: bolder;
+        }
+
+        .text h1 {
+            color: black;
+        }
+
+        .features {
+            width: 90%;
+            margin: 50px auto;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            flex: 1 1 250px;
+            color: rgb(21, 9, 9);
+            border-radius: 10px;
+            padding: 30px 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+            box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .box:hover {
+            transform: translateY(-8px);
+        }
+
+        .box i {
+            font-size: 40px;
+            color: #257beb;
+            margin-bottom: 20px;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            width: 90%;
+            margin: 80px auto;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            background-color: rgb(196, 222, 255);
+            padding: 50px;
+            border-radius: 20px;
+        }
+
+        .about img {
+            flex: 1 1 400px;
+            width: 100%;
+            max-width: 550px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 25px;
+            display: block;
+        }
+
+        .about-content {
+            flex: 1 1 400px;
+        }
+
+        .about-content h2 {
+            color: rgb(0, 0, 242);
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .about-content h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-content p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .about-content button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background-color: blue;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .about-content button:hover {
+            transform: translateY(-5px);
+            background-color: black;
+        }
+
+        /* --- FOOTER SECTION --- */
+        .footer {
+            background-color: #04102a;
+            color: white;
+            padding: 60px 5% 20px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo i {
+            color: #3498db;
+            font-size: 28px;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #bbbbbb;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            font-size: 14px;
+            color: #bbbbbb;
+            margin-bottom: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center; 
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .footer-col ul li:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons i {
+            width: 35px;
+            height: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .social-icons i:hover {
+            background-color: #3498db;
+            border-color: #3498db;
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* --- BASIC RESPONSIVE TWEAKS --- */
+        @media screen and (max-width: 800px) {
+            .navbar {
+                padding: 20px;
+                flex-direction: column;
+                gap: 20px;
+            }
+            .main h1 { font-size: 50px; }
+            .about-content h1 { font-size: 35px; }
+        }
+    </style>
+
+</head>
+<body>
+
+    <section class="hero">
+        <img src="header img.jpg" alt="Hero Background">
+        <div class="overlay"></div>
+        <div class="navbar">
+            <h1 class="logo">TECHNOVA</h1>
+            <ul>
+                <li>Home</li>
+                <li>Services</li>
+                <li>About</li>
+                <li>Portfolio</li>
+                <li>Contact</li>
+            </ul>
+            <button>Get Started</button>
+        </div>
+        <div class="main">
+            <h1>Build Your Dream With Us</h1>
+            <p>We help build modern websites that grow your business</p>
+            <button>Learn More</button>
+        </div>
+    </section>
+
+    <div class="text">
+        <p>SERVICES</p>
+        <h1>What We Offer</h1>
+    </div>
+
+    <section class="features">
+        <div class="box">
+            <i class="fa-solid fa-rocket"></i>
+            <h2>Web Development</h2>
+            <p>We build fast, responsive and modern websites</p>
+        </div>
+        <div class="box">
+            <i class="fa-solid fa-palette"></i>
+            <h2>UI/UX Design</h2>
+            <p>We create beautiful and user-friendly designs</p>
+        </div>
+        <div class="box">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <h2>Mobile App</h2>
+            <p>We build top quality mobile applications</p>
+        </div>
+        <div class="box">
+            <i class="fa-solid fa-chart-line"></i>
+            <h2>Digital Marketing</h2>
+            <p>We help you grow your business online</p>
+        </div>
+    </section>
+
+    <section class="about">
+        <img src="coding img.jpg" alt="About Us Coding">
+        <div class="about-content">
+            <h2>About Us</h2>
+            <h1>We Build Solutions That Solve Your Problems</h1>
+            <p>We are a team of passionate developers and designers who love creating modern web experiences. Our goal is to deliver high-quality solutions that help businesses grow and succeed in the digital world.</p>
+            <button>Read More</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            
+            <div class="footer-col">
+                <h2 class="footer-logo"><i class="fa-solid fa-cube"></i> TechNova</h2>
+                <p>We build amazing digital experiences that help businesses grow.</p>
+                <div class="social-icons">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li>Home</li>
+                    <li>Services</li>
+                    <li>About</li>
+                    <li>Portfolio</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Services</h3>
+                <ul>
+                    <li>Web Development</li>
+                    <li>UI/UX Design</li>
+                    <li>Mobile App</li>
+                    <li>Digital Marketing</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li><i class="fa-regular fa-envelope"></i> info@technova.com</li>
+                    <li><i class="fa-solid fa-phone"></i> +1 234 567 890</li>
+                    <li><i class="fa-solid fa-location-dot"></i> 123 Street, New York, USA</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 TechNova. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
